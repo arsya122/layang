@@ -1,0 +1,3 @@
+const defaults=[{name:'ARI',score:3200},{name:'SEN',score:2100},{name:'BAY',score:1250},{name:'PUT',score:700},{name:'ADI',score:300}];
+export function rankings(){try{const saved=JSON.parse(localStorage.getItem('layang-scores')||'[]');return [...saved,...defaults].sort((a,b)=>b.score-a.score).filter((row,i,all)=>all.findIndex(x=>x.name===row.name&&x.score===row.score)===i).slice(0,5);}catch{return defaults;}}
+export function saveScore(score,name){const rows=[...rankings(),{score,name:name.toUpperCase().slice(0,3).padEnd(3,'A')}].sort((a,b)=>b.score-a.score).slice(0,5);try{localStorage.setItem('layang-scores',JSON.stringify(rows));}catch{}return rows;}

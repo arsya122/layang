@@ -1,0 +1,3 @@
+const $=(id)=>document.getElementById(id);
+export function updateHud(state){$('score').textContent=String(Math.floor(state.score)).padStart(6,'0');$('lives').textContent=`LAYANG ${state.lives}  ${'◆ '.repeat(Math.max(0,state.lives))}`;$('wind').textContent=`ANGIN ${state.wind.level}`;$('combo').textContent=state.combo>1?`RANTAI ×${state.combo}  ${Math.max(0,3-state.comboTime).toFixed(1)}s`:'';$('banner').textContent=state.cutPop>0?'BENANG PUTUS!  +100':state.wind.gust>0?'ANGIN KENCANG!':'';}
+export function showScreen(title,detail='',hint=''){ $('status').innerHTML=title?`${title}<small>${detail}</small>`:'';$('hint').textContent=hint; }
